@@ -1,35 +1,35 @@
 # AI Usage & Engineering Reflection
 
-I used **Antigravity** (an AI coding agent) alongside Google Gemini APIs (`gemini-3.5-flash-lite` and `gemini-embedding-001`) to build this project. Because this is an internship submission, I want to be completely transparent about how AI was used, what I rejected or changed, and what mistakes were caught along the way.
+I used **Antigravity** (an AI coding agent) along with Google Gemini APIs (`gemini-3.5-flash-lite` and `gemini-embedding-001`) to build this project. Since this is an internship submission, I want to be completely honest about how I used AI, what I changed myself, and what mistakes we caught along the way.
 
 ---
 
 ## 1. Which AI Tools I Used & What For
-- **Antigravity (AI Coding Agent):** Used for scaffolding the FastAPI server, Pydantic schemas, PyMuPDF coordinate-extraction helpers, hybrid FAISS + BM25 store, Split Study Desk frontend (`HTML/CSS/JS`), and offline `pytest` test suites.
-- **Google Gemini APIs (`gemini-3.5-flash-lite` & `gemini-embedding-001`):** Used at index build time to transcribe the 18 cropped 200-DPI vector figures into `data/processed/figures.json`, and at runtime for dense embeddings and grounded answer generation.
+- **Antigravity (AI Coding Agent):** Helped me write the FastAPI backend, data schemas, PDF extraction code, search index (`FAISS` + `BM25`), the web UI (`HTML/CSS/JS`), and the `pytest` test suite.
+- **Google Gemini APIs (`gemini-3.5-flash-lite` & `gemini-embedding-001`):** Used once during setup to read and describe the 18 cropped figure images into `data/processed/figures.json`, and at runtime to embed user questions and generate grounded answers.
 
 ---
 
 ## 2. What the AI Mostly Wrote vs. What I Changed Myself
-- **Mostly AI-written:** FastAPI route boilerplate, exception handlers, rate-limiter class, Split Study Desk CSS/DOM rendering, and unit test scaffolding.
-- **Human-driven & modified:**
-  - I ran an empirical PDF inspection before writing ingestion code, which uncovered the 15 borderless LaTeX booktabs tables, 18 vector-drawn figures, and `-4` printed-vs-PDF page offset.
-  - I enforced the exact 2-key `POST /ask` contract, the dual retrieval confidence floor, post-generation citation filtering (so the LLM cannot invent page numbers), and `Path.is_relative_to()` path-traversal protection on `/api/assets/`.
-  - I required deterministic offline tests (41 tests) and live browser checks (`1280x800` desktop and `390x844` mobile) rather than relying on agent-written summaries.
+- **Mostly AI-written:** The FastAPI endpoint setup, error handlers, rate limiter, frontend CSS/JavaScript, and unit test boilerplate.
+- **What I drove and changed myself:**
+  - I opened `Machine_Learning_Essentials.pdf` and tested extraction early, which showed three real problems: 15 borderless tables that normal PDF libraries couldn't read, 18 vector figures drawn directly on the page, and printed page numbers that are off by 4 from the actual PDF pages.
+  - I checked that `POST /ask` returns the exact 2-key `{answer, sources}` format, added a minimum match cutoff so out-of-book questions reply `"I don't know"`, made sure cited page numbers come from retrieved chunks, and restricted `/api/assets/` to PNG files inside `data/processed/`.
+  - I ran the 41 offline tests, the 24-question live evaluation, and checked the web UI myself in desktop and mobile views instead of assuming the code worked.
 
 ---
 
 ## 3. One AI Idea I Did Not Accept, and Why
-- **Rejected Idea:** Early in planning, the agent suggested using standard `pdfplumber.extract_tables()` / `fitz.find_tables()` for table extraction and a heavier multi-service stack (Postgres `pgvector` + React build pipeline).
-- **Why I Rejected It:** Testing `pdfplumber` and `fitz.find_tables()` directly on `Machine_Learning_Essentials.pdf` proved they misparsed plot legends as tables (`Table 3.5.1`) and returned empty lists on `Table A.1.1`. Likewise, Postgres + React would break the simple, single-command evaluation workflow. I chose a custom coordinate-gutter booktabs extractor, local `FAISS` + `BM25`, and a zero-build vanilla HTML/CSS/JS Split Study Desk instead.
+- **The Idea:** Early on, the AI suggested using `pdfplumber` / PyMuPDF's default table finder, plus a bigger stack with Postgres `pgvector` and a React frontend.
+- **Why I Said No:** When I tested the default table finders on this PDF, they grabbed a chart legend instead of `Table 3.5.1` and returned nothing for `Table A.1.1`. Also, Postgres and React would have made the project harder to run and grade. Keeping it to a custom coordinate-based table reader, local `FAISS` + `BM25`, and plain `HTML/CSS/JS` made the app much simpler and easier to run with one command.
 
 ---
 
 ## 4. One Mistake the AI Made, and How I Found It
-- **Mistake 1 (Retired Model Name):** The initial configuration defaulted to `gemini-2.5-flash`. When I ran the live connectivity check against the Gemini API, it failed with a `404` because that model identifier was unavailable. I switched `src/config.py` to `gemini-3.5-flash-lite` with a fallback validator and verified all 18 figure transcriptions and live QA calls against the real API.
-- **Mistake 2 (Evaluation Scorer Fallback):** During a diff review of `tools/evaluate.py`, I caught that `score_response()` fell back to regex-extracted numbers in `resp.answer` even if `telemetry.python_calculation` was `None`. I tightened the scorer to require a real `python_calculation.result` on all numeric questions and added a regression test in `tests/test_evaluate.py`.
+- **Mistake 1 (Wrong Gemini Model Name):** The AI initially put `gemini-2.5-flash` in `src/config.py`. When I ran a live API test, it failed with a `404` error because that model wasn't available on the endpoint. I updated `src/config.py` to `gemini-3.5-flash-lite` and re-tested the figure descriptions and live `/ask` calls.
+- **Mistake 2 (Evaluation Scorer Shortcut):** While reviewing `tools/evaluate.py`, I noticed that a math question could pass if the answer text happened to contain the right number, even if the Python calculator didn't run. I updated the scorer so calculation questions only pass when the Python AST calculator actually computes the right result, and added a test in `tests/test_evaluate.py` to lock that in.
 
 ---
 
 ## What I Learned
-Working with an AI coding agent as an intern candidate taught me that **verification is the real engineering work**. Inspecting raw PDF outputs, testing failure paths (`400`, `422`, `429`, `503`, and `"I don't know"` refusals), and keeping honest test results (`22/24 = 91.7%` in `TEST_REPORT.md`) matter far more than how fast code is generated.
+Building this with an AI agent showed me that **checking the data and testing edge cases is the real job**. Looking at what the PDF extractor actually pulled out, testing error cases (`400`, `422`, `503`, and `"I don't know"`), and reporting honest results (`22/24 = 91.7%` in `TEST_REPORT.md`) mattered much more than writing code quickly.
