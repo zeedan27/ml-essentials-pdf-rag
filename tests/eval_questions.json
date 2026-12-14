@@ -1,0 +1,294 @@
+[
+  {
+    "id": "text_01",
+    "category": "text",
+    "question": "What is the difference between underfitting and overfitting?",
+    "expected_any_groups": [
+      ["underfitting", "underfit", "too simple"],
+      ["overfitting", "overfit", "noise", "memor"]
+    ],
+    "expected_page": 17,
+    "expected_label": null,
+    "expected_number": null,
+    "number_tolerance": null
+  },
+  {
+    "id": "text_02",
+    "category": "text",
+    "question": "Why should the test set only be used once after all tuning is complete?",
+    "expected_any_groups": [
+      ["test set", "unseen", "leak", "optimistic", "overfit", "final"]
+    ],
+    "expected_page": 8,
+    "expected_label": null,
+    "expected_number": null,
+    "number_tolerance": null
+  },
+  {
+    "id": "text_03",
+    "category": "text",
+    "question": "Does Ridge regression shrink unimportant feature weights to exactly zero?",
+    "expected_any_groups": [
+      ["no", "does not", "not"],
+      ["lasso", "small", "near zero", "never zero"]
+    ],
+    "expected_page": 18,
+    "expected_label": null,
+    "expected_number": null,
+    "number_tolerance": null
+  },
+  {
+    "id": "text_04",
+    "category": "text",
+    "question": "Why can high classification accuracy be misleading on imbalanced datasets?",
+    "expected_any_groups": [
+      ["imbalanc", "majority", "rare", "never flags", "useless", "0%"]
+    ],
+    "expected_page": 26,
+    "expected_label": null,
+    "expected_number": null,
+    "number_tolerance": null
+  },
+  {
+    "id": "text_05",
+    "category": "text",
+    "question": "What is the main difference between generative and discriminative classifiers?",
+    "expected_any_groups": [
+      ["generative"],
+      ["discriminative"]
+    ],
+    "expected_page": 22,
+    "expected_label": null,
+    "expected_number": null,
+    "number_tolerance": null
+  },
+  {
+    "id": "table_01",
+    "category": "table",
+    "question": "Which algorithms are slow to scale to big data?",
+    "expected_any_groups": [
+      ["k-nearest", "k-nn", "knn"],
+      ["kernel svm", "svm"]
+    ],
+    "expected_page": 47,
+    "expected_label": "Table A.1.1",
+    "expected_number": null,
+    "number_tolerance": null
+  },
+  {
+    "id": "table_02",
+    "category": "table",
+    "question": "According to Table 3.5.1, which regression method sets weights exactly to zero and what penalty does it use?",
+    "expected_any_groups": [
+      ["lasso"],
+      ["absolute"]
+    ],
+    "expected_page": 18,
+    "expected_label": "Table 3.5.1",
+    "expected_number": null,
+    "number_tolerance": null
+  },
+  {
+    "id": "table_03",
+    "category": "table",
+    "question": "In Table 5.3.1, what is the entry when the actual class is Positive and the prediction is Negative?",
+    "expected_any_groups": [
+      ["false negative", "fn"]
+    ],
+    "expected_page": 25,
+    "expected_label": "Table 5.3.1",
+    "expected_number": null,
+    "number_tolerance": null
+  },
+  {
+    "id": "table_04",
+    "category": "table",
+    "question": "According to Table 7.2.1, what does bagging mainly reduce compared to gradient boosting?",
+    "expected_any_groups": [
+      ["variance"],
+      ["bias"]
+    ],
+    "expected_page": 35,
+    "expected_label": "Table 7.2.1",
+    "expected_number": null,
+    "number_tolerance": null
+  },
+  {
+    "id": "table_05",
+    "category": "table",
+    "question": "According to Table 8.2.1, what is the output range and typical role of ReLU?",
+    "expected_any_groups": [
+      ["0 upwards", "0 to", "non-negative", ">= 0"],
+      ["hidden"]
+    ],
+    "expected_page": 40,
+    "expected_label": "Table 8.2.1",
+    "expected_number": null,
+    "number_tolerance": null
+  },
+  {
+    "id": "figure_01",
+    "category": "figure",
+    "question": "According to Figure 7.1.1, should a loan applicant with income 55k and debt ratio 0.60 be approved or rejected?",
+    "expected_any_groups": [
+      ["reject"]
+    ],
+    "expected_page": 33,
+    "expected_label": "Figure 7.1.1",
+    "expected_number": null,
+    "number_tolerance": null
+  },
+  {
+    "id": "figure_02",
+    "category": "figure",
+    "question": "According to Figure 7.1.1, should a loan applicant with income 30k who has a guarantor be approved or rejected?",
+    "expected_any_groups": [
+      ["approve"]
+    ],
+    "expected_page": 33,
+    "expected_label": "Figure 7.1.1",
+    "expected_number": null,
+    "number_tolerance": null
+  },
+  {
+    "id": "figure_03",
+    "category": "figure",
+    "question": "What is the first step in the iterative machine learning workflow shown in Figure 1.5.1?",
+    "expected_any_groups": [
+      ["define problem"]
+    ],
+    "expected_page": 8,
+    "expected_label": "Figure 1.5.1",
+    "expected_number": null,
+    "number_tolerance": null
+  },
+  {
+    "id": "figure_04",
+    "category": "figure",
+    "question": "Which four activation functions are plotted in Figure 8.2.1?",
+    "expected_any_groups": [
+      ["sigmoid"],
+      ["tanh"],
+      ["relu"],
+      ["leaky"]
+    ],
+    "expected_page": 39,
+    "expected_label": "Figure 8.2.1",
+    "expected_number": null,
+    "number_tolerance": null
+  },
+  {
+    "id": "figure_05",
+    "category": "figure",
+    "question": "In Figure 9.1.1, after which iteration rounds are the k-means centroids shown?",
+    "expected_any_groups": [
+      ["1"],
+      ["2"],
+      ["10"]
+    ],
+    "expected_page": 43,
+    "expected_label": "Figure 9.1.1",
+    "expected_number": null,
+    "number_tolerance": null
+  },
+  {
+    "id": "calc_01",
+    "category": "calculation",
+    "question": "Using the fitted house-price model in Section 3.2, what is the predicted price for a 70 m² flat that is 5 years old?",
+    "expected_any_groups": [
+      ["179.5"]
+    ],
+    "expected_page": 16,
+    "expected_label": null,
+    "expected_number": 179.5,
+    "number_tolerance": 0.1
+  },
+  {
+    "id": "calc_02",
+    "category": "calculation",
+    "question": "Using the fitted house-price model in Section 3.2, what is the predicted price for a 120 m² house that is 10 years old?",
+    "expected_any_groups": [
+      ["277"]
+    ],
+    "expected_page": 16,
+    "expected_label": null,
+    "expected_number": 277.0,
+    "number_tolerance": 0.1
+  },
+  {
+    "id": "calc_03",
+    "category": "calculation",
+    "question": "In the Section 2.2 medical test worked example (95 true positives out of 590 total positives), what percentage of positive results are true cases?",
+    "expected_any_groups": [
+      ["16"]
+    ],
+    "expected_page": 11,
+    "expected_label": null,
+    "expected_number": 16.1,
+    "number_tolerance": 0.5
+  },
+  {
+    "id": "calc_04",
+    "category": "calculation",
+    "question": "In the Section 5.3 fraud detector worked example (80 true positives out of 120 flagged alarms), what is the exact precision as a percentage?",
+    "expected_any_groups": [
+      ["66.6", "66.7", "67"]
+    ],
+    "expected_page": 26,
+    "expected_label": null,
+    "expected_number": 66.67,
+    "number_tolerance": 0.5
+  },
+  {
+    "id": "calc_05",
+    "category": "calculation",
+    "question": "In the Section 5.3 fraud detector worked example (10,000 transactions, 100 frauds, 80 caught, 40 false positives), what is the accuracy percentage?",
+    "expected_any_groups": [
+      ["99.4"]
+    ],
+    "expected_page": 26,
+    "expected_label": null,
+    "expected_number": 99.4,
+    "number_tolerance": 0.1
+  },
+  {
+    "id": "oob_01",
+    "category": "not_in_book",
+    "question": "How does multi-head self-attention work in Transformer models?",
+    "expected_any_groups": [],
+    "expected_page": null,
+    "expected_label": null,
+    "expected_number": null,
+    "number_tolerance": null
+  },
+  {
+    "id": "oob_02",
+    "category": "not_in_book",
+    "question": "How does LoRA (Low-Rank Adaptation) fine-tune large language models?",
+    "expected_any_groups": [],
+    "expected_page": null,
+    "expected_label": null,
+    "expected_number": null,
+    "number_tolerance": null
+  },
+  {
+    "id": "oob_03",
+    "category": "not_in_book",
+    "question": "Explain message passing in Graph Neural Networks (GNNs).",
+    "expected_any_groups": [],
+    "expected_page": null,
+    "expected_label": null,
+    "expected_number": null,
+    "number_tolerance": null
+  },
+  {
+    "id": "oob_04",
+    "category": "not_in_book",
+    "question": "What is the clipped surrogate objective in Proximal Policy Optimization (PPO)?",
+    "expected_any_groups": [],
+    "expected_page": null,
+    "expected_label": null,
+    "expected_number": null,
+    "number_tolerance": null
+  }
+]
