@@ -6,6 +6,8 @@ This document explains the ingestion, retrieval, calculation, and safety archite
 
 ## High-Level Data Flow
 
+![System Architecture](assets/architecture.svg)
+
 ```mermaid
 flowchart TD
     subgraph Offline["Offline Ingestion & Indexing (tools/build_index.py)"]

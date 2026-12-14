@@ -35,3 +35,6 @@ architecture/
 
 # Assignment prompt PDF (kept locally in .tmp/reference/)
 NidusLab_AI_Software_Engineer_Intern_Task.pdf
+
+# Archify scratch artifacts
+.archify/

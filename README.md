@@ -1,3 +1,5 @@
+![ml-essentials-pdf-rag banner](assets/banner.jpg)
+
 # Machine Learning Essentials — Grounded PDF RAG Chatbot
 
 A Python + FastAPI Retrieval-Augmented Generation (RAG) service and interactive **Split Study Desk** playground built to answer questions strictly from `Machine_Learning_Essentials.pdf` (48 pages, 9 chapters + Appendix A) with verified PDF page citations, cropped figure/table evidence, and deterministic Python arithmetic.
@@ -22,6 +24,14 @@ A Python + FastAPI Retrieval-Augmented Generation (RAG) service and interactive 
 - **How Figures Are Made Searchable:** All 18 vector-drawn figures are cropped at 200 DPI and transcribed offline via `gemini-3.5-flash-lite` Vision into [`data/processed/figures.json`](data/processed/figures.json) alongside their captions, section titles, and 1-based PDF page numbers. During chunking, each figure becomes an atomic `ChunkRecord` indexed in both `FAISS` and `BM25Okapi`, so evaluators can run the app without needing a vision model at runtime.
 - **Maths (Sandboxed Python AST Evaluator):** Instead of trusting LLM mental arithmetic, the grounded QA prompt extracts a pure numeric `math_expression`, which `src/math_eval.py` evaluates deterministically using `ast.parse(..., mode="eval")` (never `eval()` or `exec()`) with strict node and exponent caps before synthesizing the final answer.
 - **Page Numbering (`-4` Offset):** Printed footer page numbers lag PDF page indices by 4 (e.g., PDF p. 47 prints `43`). All citations strictly use 1-based PDF page numbers (`1..48`).
+
+---
+
+## Architecture
+
+![System Architecture](assets/architecture.svg)
+
+See [ARCHITECTURE.md](ARCHITECTURE.md) for details on booktabs extraction, hybrid FAISS + BM25 RRF retrieval, and the Python AST math sandbox.
 
 ---
 
