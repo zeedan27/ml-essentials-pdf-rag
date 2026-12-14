@@ -16,6 +16,23 @@ A Python + FastAPI Retrieval-Augmented Generation (RAG) service and interactive 
 
 ---
 
+## Main Choices (Tables, Figures & Maths)
+
+- **Tables (Coordinate-Based Booktabs Extraction):** `Machine_Learning_Essentials.pdf` uses borderless LaTeX `booktabs` tables (horizontal rules only, zero vertical borders). Because standard table extractors (`pdfplumber`, `fitz.find_tables()`) misparsed plot legends or returned empty rows, `src/ingest/pdf_extractor.py` locates the three horizontal vector rules below each `Table X.Y.Z.` caption and splits columns by horizontal whitespace gutters, preserving all 15 tables intact as Markdown, row summaries, and 200-DPI PNGs.
+- **How Figures Are Made Searchable:** All 18 vector-drawn figures are cropped at 200 DPI and transcribed offline via `gemini-3.5-flash-lite` Vision into [`data/processed/figures.json`](data/processed/figures.json) alongside their captions, section titles, and 1-based PDF page numbers. During chunking, each figure becomes an atomic `ChunkRecord` indexed in both `FAISS` and `BM25Okapi`, so evaluators can run the app without needing a vision model at runtime.
+- **Maths (Sandboxed Python AST Evaluator):** Instead of trusting LLM mental arithmetic, the grounded QA prompt extracts a pure numeric `math_expression`, which `src/math_eval.py` evaluates deterministically using `ast.parse(..., mode="eval")` (never `eval()` or `exec()`) with strict node and exponent caps before synthesizing the final answer.
+- **Page Numbering (`-4` Offset):** Printed footer page numbers lag PDF page indices by 4 (e.g., PDF p. 47 prints `43`). All citations strictly use 1-based PDF page numbers (`1..48`).
+
+---
+
+## What Does Not Work Well Yet
+
+- **Multi-Page Section Citations:** When a concept spans two pages (e.g., `3.3 Flexibility, Underfitting and Overfitting` across pp. 16–17), the retriever may cite the page where the definition begins (p. 16) rather than the discussion page (p. 17).
+- **LLM Rounding in `math_expression`:** Because `round(...)` is in the math whitelist, the model occasionally mimics the textbook's whole-number rounding (e.g., `16.0%` instead of `16.1%` in `calc_03`) unless exact decimals are requested.
+- **Single-Book & Single-Turn Scope:** The local `FAISS` + `BM25` index is tailored to this 48-page textbook and single-turn `POST /ask` JSON; streaming SSE responses, persistent multi-turn chat history, and multi-PDF uploads are not implemented yet.
+
+---
+
 ## Prerequisites
 
 - Python `>= 3.11` (developed on `3.12`) and [`uv`](https://docs.astral.sh/uv/)
