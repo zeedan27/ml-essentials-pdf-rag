@@ -6,6 +6,7 @@
   const askBtn = document.getElementById("ask-btn");
   const clearBtn = document.getElementById("clear-btn");
   const loadingBar = document.getElementById("loading-bar");
+  const answerRegion = document.getElementById("answer-region");
   const healthPill = document.getElementById("health-pill");
   const chipButtons = document.querySelectorAll(".chip-btn");
 
@@ -60,6 +61,7 @@
     askBtn.disabled = loading;
     askBtn.textContent = loading ? "Searching book…" : "Ask the book";
     loadingBar.classList.toggle("is-active", loading);
+    answerRegion.setAttribute("aria-busy", String(loading));
   }
 
   function showEmptyState() {
