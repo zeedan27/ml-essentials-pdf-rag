@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Machine Learning Essentials — Grounded Study Desk</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="masthead">
+      <div class="masthead-text">
+        <h1 class="book-title">Machine Learning Essentials</h1>
+        <p class="book-subtitle">Grounded study desk · 48-page textbook</p>
+      </div>
+      <div id="health-pill" class="health-pill" role="status" aria-live="polite">
+        Checking index…
+      </div>
+    </header>
+
+    <main class="desk-grid">
+      <section class="query-column" aria-label="Question and grounded answer">
+        <form id="ask-form" class="composer" novalidate>
+          <label for="question-input" class="composer-label">
+            Ask a question about the textbook
+          </label>
+          <textarea
+            id="question-input"
+            name="question"
+            rows="3"
+            maxlength="2000"
+            placeholder="Ask about a theorem, table, figure, or worked calculation (Ctrl+Enter to submit)…"
+          ></textarea>
+
+          <div class="composer-actions">
+            <button type="submit" id="ask-btn" class="btn-primary">Ask the book</button>
+            <button type="button" id="clear-btn" class="btn-secondary">Clear</button>
+            <span class="shortcut-hint">Ctrl+Enter to ask</span>
+          </div>
+
+          <div class="chips-group" role="group" aria-label="Preset benchmark questions">
+            <span class="chips-label">Benchmark prompts:</span>
+            <button
+              type="button"
+              class="chip-btn"
+              data-question="Which algorithms are slow to scale to big data?"
+            >Table A.1.1</button>
+            <button
+              type="button"
+              class="chip-btn"
+              data-question="According to Figure 7.1.1, should a loan applicant with income 55k and debt ratio 0.60 be approved or rejected?"
+            >Figure 7.1.1 Loan Tree</button>
+            <button
+              type="button"
+              class="chip-btn"
+              data-question="Using the fitted house-price model in Section 3.2, what is the predicted price for a 70 m² flat that is 5 years old?"
+            >House-Price Math</button>
+            <button
+              type="button"
+              class="chip-btn"
+              data-question="Does Ridge regression shrink unimportant feature weights to exactly zero?"
+            >Ridge vs. Lasso</button>
+            <button
+              type="button"
+              class="chip-btn"
+              data-question="How does multi-head self-attention work in Transformer models?"
+            >Out-of-Book Refusal</button>
+          </div>
+        </form>
+
+        <div id="loading-bar" class="loading-bar" aria-hidden="true">
+          <div class="loading-bar-fill"></div>
+        </div>
+
+        <section
+          id="answer-region"
+          class="answer-region"
+          aria-live="polite"
+          aria-label="Answer and provenance"
+        >
+          <div id="empty-state" class="state-empty">
+            <h2 class="section-heading">Ready to query</h2>
+            <p class="body-copy">
+              Select one of the benchmark prompts above or enter your own question. Every answer is
+              grounded strictly in <em>Machine Learning Essentials</em> with verified PDF page
+              numbers, section provenance, and deterministic Python arithmetic.
+            </p>
+          </div>
+
+          <div id="error-state" class="callout-copper" hidden>
+            <div class="callout-header">
+              <strong id="error-code-badge" class="mono-badge">ERROR</strong>
+              <span class="callout-title">Request could not be completed</span>
+            </div>
+            <p id="error-detail" class="body-copy"></p>
+          </div>
+
+          <div id="refusal-state" class="callout-copper" hidden>
+            <div class="callout-header">
+              <span class="callout-title">Not covered in Machine Learning Essentials</span>
+            </div>
+            <p id="refusal-answer" class="body-copy"></p>
+            <p class="callout-note">
+              Zero external knowledge was used and no textbook sources were cited.
+            </p>
+          </div>
+
+          <div id="success-state" class="answer-success" hidden>
+            <h2 class="section-heading">Grounded answer</h2>
+            <div id="answer-text" class="answer-text"></div>
+
+            <div id="math-box" class="math-box" hidden>
+              <div class="math-box-title">Python AST calculation</div>
+              <pre id="math-steps" class="math-steps"></pre>
+            </div>
+
+            <div class="citations-block">
+              <h3 class="sub-heading">Verified sources</h3>
+              <div id="citations-list" class="citations-list"></div>
+            </div>
+
+            <div id="telemetry-strip" class="telemetry-strip"></div>
+
+            <details id="json-drawer" class="json-drawer">
+              <summary>Inspect POST /ask JSON</summary>
+              <pre id="raw-json-pre" class="raw-json-pre"></pre>
+            </details>
+          </div>
+        </section>
+      </section>
+
+      <aside class="folio-column" aria-label="Source folio">
+        <div class="folio-panel">
+          <div class="folio-header">
+            <h2 class="section-heading">Source folio</h2>
+            <span id="folio-page-badge" class="page-badge" hidden></span>
+          </div>
+          <p id="folio-section-label" class="folio-section-label"></p>
+
+          <div id="folio-empty" class="folio-empty">
+            <p class="body-copy">
+              Inspect exact 200-DPI figure and table crops or passage previews alongside each
+              answer.
+            </p>
+            <dl id="folio-stats" class="folio-stats">
+              <div>
+                <dt>Textbook length</dt>
+                <dd>48 PDF pages</dd>
+              </div>
+              <div>
+                <dt>Booktabs tables</dt>
+                <dd id="stat-tables">15 tables</dd>
+              </div>
+              <div>
+                <dt>Vector figures</dt>
+                <dd id="stat-figures">18 figures</dd>
+              </div>
+              <div>
+                <dt>Indexed chunks</dt>
+                <dd id="stat-chunks">—</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div id="folio-refusal" class="folio-refusal" hidden>
+            <p class="body-copy">No matching passage in Machine Learning Essentials</p>
+          </div>
+
+          <div id="folio-evidence" class="folio-evidence" hidden>
+            <figure id="folio-figure-wrap" class="folio-figure-wrap" hidden>
+              <img id="folio-image" class="folio-image" src="" alt="" />
+              <figcaption id="folio-caption" class="folio-caption"></figcaption>
+            </figure>
+            <pre id="folio-markdown" class="folio-markdown" hidden></pre>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
