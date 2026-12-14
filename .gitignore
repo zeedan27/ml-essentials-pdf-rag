@@ -1,0 +1,37 @@
+# Secrets & environment
+.env
+.env.*
+!.env.example
+
+# Temporary & worktrees
+.tmp/
+.worktrees/
+
+# Python / Node build & cache artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+node_modules/
+dist/
+build/
+*.egg-info/
+
+# Runtime vector index cache (rebuilt automatically from PDF + committed figures)
+data/index/
+
+# S.C.O.P.E. internal workspace docs (local only)
+AGENTS.md
+task_plan.md
+findings.md
+progress.md
+PRODUCT.md
+DESIGN.md
+architecture/
+.agents/
+
+# Assignment prompt PDF (kept locally in .tmp/reference/)
+NidusLab_AI_Software_Engineer_Intern_Task.pdf
