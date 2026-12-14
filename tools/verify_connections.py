@@ -5,8 +5,8 @@ from __future__ import annotations
 from pathlib import Path
 
 import faiss
-import fitz
 import numpy as np
+import pymupdf
 from google import genai
 from google.genai import types
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -17,18 +17,18 @@ class HandshakeSettings(BaseSettings):
     """Settings loaded strictly from environment or .env without exposing secrets."""
 
     gemini_api_key: str = ""
-    gemini_model: str = "gemini-2.5-flash"
+    gemini_model: str = "gemini-3.5-flash-lite"
     gemini_embedding_model: str = "gemini-embedding-001"
     pdf_path: str = "data/raw/Machine_Learning_Essentials.pdf"
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
 
-def check_pdf(pdf_path: Path) -> fitz.Document:
+def check_pdf(pdf_path: Path) -> pymupdf.Document:
     """Verify the reference textbook PDF opens and has 48 pages."""
     if not pdf_path.exists():
         raise FileNotFoundError(f"PDF not found at {pdf_path}")
-    doc = fitz.open(pdf_path)
+    doc = pymupdf.open(pdf_path)
     if len(doc) != 48:
         raise ValueError(f"Expected 48 pages, found {len(doc)}")
     print(f"PDF: OK ({len(doc)} pages)")
@@ -49,7 +49,7 @@ def check_faiss_bm25() -> None:
     print("FAISS+BM25: OK")
 
 
-def check_gemini(settings: HandshakeSettings, doc: fitz.Document) -> None:
+def check_gemini(settings: HandshakeSettings, doc: pymupdf.Document) -> None:
     """Verify Gemini text, vision, and embedding calls if GEMINI_API_KEY is set."""
     if not settings.gemini_api_key.strip():
         print("GEMINI: SKIPPED (GEMINI_API_KEY not set in .env)")
@@ -63,7 +63,7 @@ def check_gemini(settings: HandshakeSettings, doc: fitz.Document) -> None:
     )
     print(f"GEMINI_TEXT ({settings.gemini_model}): OK ({(text_resp.text or '').strip()})")
 
-    pix = doc[32].get_pixmap(clip=fitz.Rect(72, 72, 160, 160), dpi=72)
+    pix = doc[32].get_pixmap(clip=pymupdf.Rect(72, 72, 160, 160), dpi=72)
     png_bytes = pix.tobytes("png")
     vision_resp = client.models.generate_content(
         model=settings.gemini_model,
